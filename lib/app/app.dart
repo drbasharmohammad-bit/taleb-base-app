@@ -23,7 +23,7 @@ class TalebBaseApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: seed),
         useMaterial3: true,
-        cardTheme: const CardThemeData(
+        cardTheme: const CardTheme(
           elevation: 0,
           margin: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         ),

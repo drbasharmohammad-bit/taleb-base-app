@@ -139,9 +139,9 @@ class _QuestionSessionScreenState
                 color: _chosen == null
                     ? null
                     : q.answers[i].correct
-                        ? Colors.green.withValues(alpha: 0.15)
+                        ? Colors.green.withOpacity(0.15)
                         : i == _chosen
-                            ? Colors.red.withValues(alpha: 0.15)
+                            ? Colors.red.withOpacity(0.15)
                             : null,
                 child: ListTile(
                   title: RichHtmlText(q.answers[i].title, ltr: q.ltr),
