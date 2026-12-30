@@ -1,0 +1,27 @@
+name: taleb_base
+description: قاعدة تطبيق أسئلة التاسع والبكالوريا — بنية مطابقة لتطبيق طالب ونطوّر عليها
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.2
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/scientific.json.gz
+    - assets/data/literary.json.gz
+    - assets/data/grade9.json.gz

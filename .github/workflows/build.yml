@@ -1,0 +1,54 @@
+name: build-apk
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decrypt question bank (never stored plaintext in this repo)
+        env:
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+        run: |
+          mkdir -p assets/data
+          openssl enc -d -aes-256-cbc -pbkdf2 -in data.enc -pass env:DATA_KEY | tar -xz -C assets/data
+          ls -la assets/data
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Scaffold android platform (generated, not hand-maintained)
+        run: |
+          flutter create --project-name taleb_base --org com.medpro --platforms=android /tmp/scaffold
+          cp -r /tmp/scaffold/android ./android
+          sed -i 's/android:label="taleb_base"/android:label="طالب — القاعدة"/' android/app/src/main/AndroidManifest.xml
+
+      - name: Quality gates — analyze + tests
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Encrypt APK artifact (bank inside must not be public)
+        env:
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk taleb-base.apk
+          sha256sum taleb-base.apk
+          ls -la taleb-base.apk
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in taleb-base.apk -out taleb-base.apk.enc -pass env:DATA_KEY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taleb-base-apk-enc
+          path: taleb-base.apk.enc
+          retention-days: 3

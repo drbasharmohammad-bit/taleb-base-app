@@ -1,0 +1,5 @@
+assets/data/
+.data-key
+build/
+.dart_tool/
+*.apk
