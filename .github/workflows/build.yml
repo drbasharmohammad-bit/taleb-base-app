@@ -18,6 +18,11 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -in data.enc -pass env:DATA_KEY | tar -xz -C assets/data
           ls -la assets/data
 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.5'
